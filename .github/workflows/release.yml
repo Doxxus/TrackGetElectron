@@ -37,7 +37,10 @@ jobs:
           npm ci --prefix frontend
 
       - name: Build installer
-        run: npm run dist
+        # electron-builder would otherwise publish implicitly on a tag; the release step below does that
+        run: |
+          npm run react-build
+          npx electron-builder --publish never
         env:
           CI: false
           CSC_IDENTITY_AUTO_DISCOVERY: false
